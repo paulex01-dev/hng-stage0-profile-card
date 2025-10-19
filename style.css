@@ -1,0 +1,280 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen,
+    Ubuntu, Cantarell, sans-serif;
+  background: white;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  color: #333;
+}
+
+.page-container {
+  width: 100%;
+  max-width: 600px;
+}
+
+/* Profile Card Styles */
+[data-testid="test-profile-card"] {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+[data-testid="test-profile-card"]:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+}
+
+/* Card Header Background */
+.card-header-bg {
+  height: 120px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  position: relative;
+}
+
+/* Card Content */
+.card-content {
+  padding: 2rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+/* Avatar Section */
+.avatar-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-top: -70px;
+  position: relative;
+  z-index: 10;
+}
+
+[data-testid="test-user-avatar"] {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 5px solid white;
+  object-fit: cover;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+/* User Name */
+[data-testid="test-user-name"] {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #333;
+  margin-top: 1rem;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+/* User Bio */
+[data-testid="test-user-bio"] {
+  font-size: 0.95rem;
+  color: #666;
+  line-height: 1.6;
+  margin: 0.5rem 0 0 0;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+/* Timestamp */
+.timestamp-section {
+  background: #f5f5f5;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.timestamp-label {
+  display: block;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 0.25rem;
+}
+
+[data-testid="test-user-time"] {
+  font-family: "Monaco", "Menlo", "Courier New", monospace;
+  font-size: 0.95rem;
+  color: #667eea;
+  font-weight: 600;
+}
+
+/* Social Links */
+[data-testid="test-user-social-links"] {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  list-style: none;
+  padding: 0;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #f0f0f0;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  color: #667eea;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border: 2px solid transparent;
+}
+
+.social-link:hover {
+  background: #667eea;
+  color: white;
+  transform: scale(1.1);
+}
+
+.social-link:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+}
+
+.social-link:focus-visible {
+  outline: 2px solid #667eea;
+  outline-offset: 2px;
+}
+
+/* Hobbies & Dislikes Section */
+.interests-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.interests-subsection {
+  background: #f9f9f9;
+  padding: 1.25rem;
+  border-radius: 10px;
+  border-left: 4px solid #667eea;
+}
+
+.interests-subsection h3 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+[data-testid="test-user-hobbies"],
+[data-testid="test-user-dislikes"] {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+[data-testid="test-user-hobbies"] li,
+[data-testid="test-user-dislikes"] li {
+  font-size: 0.9rem;
+  color: #555;
+  padding-left: 1.5rem;
+  position: relative;
+}
+
+[data-testid="test-user-hobbies"] li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: #667eea;
+  font-weight: bold;
+}
+
+[data-testid="test-user-dislikes"] li::before {
+  content: "✕";
+  position: absolute;
+  left: 0;
+  color: #e74c3c;
+  font-weight: bold;
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+  .card-content {
+    padding: 1.5rem 1rem;
+    gap: 1rem;
+  }
+
+  [data-testid="test-user-name"] {
+    font-size: 1.4rem;
+  }
+
+  [data-testid="test-user-bio"] {
+    font-size: 0.9rem;
+  }
+
+  .interests-section {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  [data-testid="test-user-avatar"] {
+    width: 100px;
+    height: 100px;
+    border-width: 4px;
+  }
+
+  .card-header-bg {
+    height: 100px;
+  }
+
+  .avatar-section {
+    margin-top: -60px;
+  }
+}
+
+@media (max-width: 768px) and (min-width: 481px) {
+  .card-content {
+    padding: 1.75rem;
+  }
+}
+
+/* Keyboard focus styles for accessibility */
+*:focus-visible {
+  outline: 2px solid #667eea;
+  outline-offset: 2px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: more) {
+  [data-testid="test-profile-card"] {
+    border: 2px solid #333;
+  }
+
+  .social-link {
+    border: 2px solid #667eea;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

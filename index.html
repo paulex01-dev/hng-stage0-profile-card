@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile Card - HNG Stage 0</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="page-container">
+    <article data-testid="test-profile-card" role="region" aria-labelledby="profile-heading">
+      <!-- Card Header Background -->
+      <div class="card-header-bg" aria-hidden="true"></div>
+
+      <!-- Card Content -->
+      <div class="card-content">
+        <!-- Avatar Section -->
+        <div class="avatar-section">
+          <figure>
+            <img data-testid="test-user-avatar" src="assets/goke 2.jpg"
+              alt="Profile picture of Paul Olamigoke, a professional in tech" loading="lazy">
+            <figcaption class="sr-only">User profile avatar</figcaption>
+          </figure>
+
+          <h1 data-testid="test-user-name" id="profile-heading">Olamigoke Paul</h1>
+
+          <p data-testid="test-user-bio">
+            Passionate full-stack developer with 3+ years of experience building scalable web applications.
+          </p>
+        </div>
+
+        <!-- Timestamp Section -->
+        <div class="timestamp-section">
+          <span class="timestamp-label">Current Time</span>
+          <span data-testid="test-user-time" id="current-time" role="status" aria-live="polite">
+            <!-- Timestamp will be inserted by JavaScript -->
+          </span>
+        </div>
+
+        <!-- Social Links -->
+        <nav aria-label="Social media links">
+          <ul data-testid="test-user-social-links">
+            <li>
+              <a data-testid="test-user-social-twitter" href="https://twitter.com" target="_blank"
+                rel="noopener noreferrer" class="social-link" aria-label="Visit Twitter profile" title="Twitter">
+                𝕏
+              </a>
+            </li>
+            <li>
+              <a data-testid="test-user-social-linkedin" href="https://linkedin.com" target="_blank"
+                rel="noopener noreferrer" class="social-link" aria-label="Visit LinkedIn profile" title="LinkedIn">
+                in
+              </a>
+            </li>
+            <li>
+              <a data-testid="test-user-social-github" href="https://github.com" target="_blank"
+                rel="noopener noreferrer" class="social-link" aria-label="Visit GitHub profile" title="GitHub">
+                ◆
+              </a>
+            </li>
+
+          </ul>
+        </nav>
+
+        <!-- Interests Section -->
+        <section class="interests-section">
+          <!-- Hobbies -->
+          <section>
+            <h3>Hobbies</h3>
+            <ul data-testid="test-user-hobbies">
+              <li>Coding side projects</li>
+              <li>Writing technical blogs</li>
+              <li>Contributing to open source</li>
+              <li>Reading dev articles</li>
+            </ul>
+          </section>
+
+          <!-- Dislikes -->
+          <section>
+            <h3>Dislikes</h3>
+            <ul data-testid="test-user-dislikes">
+              <li>Broken documentation</li>
+              <li>Excuses</li>
+              <li>Unreadable code</li>
+              <li>Endless meetings</li>
+            </ul>
+          </section>
+        </section>
+      </div>
+    </article>
+  </div>
+
+  <script>
+    /**
+     * Update the current timestamp
+     * Displays Date.now() in milliseconds converted to Nigeria Time (WAT - UTC+1)
+     */
+    function updateTimestamp() {
+      const timeElement = document.getElementById('current-time');
+      const now = Date.now();
+
+      // Create a date in Nigeria timezone (Africa/Lagos - WAT)
+      const nigeriaTime = new Date(new Date().toLocaleString('en-US', { timeZone: 'Africa/Lagos' }));
+      const nigeriaTimestamp = nigeriaTime.getTime();
+
+      // Display the timestamp in milliseconds
+      timeElement.textContent = nigeriaTimestamp;
+
+      // Optional: Display formatted time for better UX
+      const formattedTime = nigeriaTime.toLocaleString('en-NG', {
+        timeZone: 'Africa/Lagos',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+      });
+      timeElement.title = `Nigeria Time (WAT): ${formattedTime}`;
+    }
+
+    // Initial timestamp update
+    updateTimestamp();
+
+    // Update timestamp every second for real-time display
+    // Using a reasonable interval (1000ms) to reflect current time
+    setInterval(updateTimestamp, 1000);
+
+    // Keyboard navigation: Ensure focus management
+    document.addEventListener('DOMContentLoaded', () => {
+      // Make sure all interactive elements are keyboard accessible
+      const interactiveElements = document.querySelectorAll('a, button');
+      interactiveElements.forEach(element => {
+        // Elements are natively keyboard accessible, but ensure tabindex if needed
+        if (!element.hasAttribute('tabindex')) {
+          element.setAttribute('tabindex', '0');
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>
